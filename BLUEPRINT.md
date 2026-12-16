@@ -15,62 +15,62 @@ Solid arrows mean "is used to prove". Dotted arrows mean "would imply" (a reduct
 ```mermaid
 flowchart TD
   %% ---------- inputs ----------
-  RH["RH (input, Lean proof under review)"]:::input
-  DIR["Dirichlet zero-free range (input, Part II)"]:::input
-  RVM["Riemann and von Mangoldt formula (classical)"]:::proved
+  RH["RH (input, Lean<br/>proof under<br/>review)"]:::input
+  DIR["Dirichlet zero-<br/>free range (input,<br/>Part II)"]:::input
+  RVM["Riemann and von<br/>Mangoldt formula<br/>(classical)"]:::proved
 
   %% ---------- hypotheses of Part I ----------
-  SINF["Hyp. S_inf: all high zeros simple"]:::open
-  HA["Hyp. H_A: bound on log+ 1/abs(zeta'(rho))"]:::open
-  PA["Hyp. P_A: bound on spacing cost p_i"]:::open
-  SEPB["Hyp. Sep(B), fixed B >= 1"]:::open
+  SINF["Hyp. S_inf: all<br/>high zeros simple"]:::open
+  HA["Hyp. H_A: bound on<br/>log+<br/>1/abs(zeta'(rho))"]:::open
+  PA["Hyp. P_A: bound on<br/>spacing cost p_i"]:::open
+  SEPB["Hyp. Sep(B), fixed<br/>B >= 1"]:::open
 
   %% ---------- Part I tools ----------
-  LS["Lemma 5 (Lemma S): prime pair upper sieve"]:::proved
-  LU["Lemma 6 (Lemma U): comparison potential"]:::provedOutline
-  HF["Prop. 7: tail inequality (HF), pair energy"]:::provedOutline
-  TG["Thm 8 (Theorem G): pointwise bound, full cells"]:::provedOutline
-  LZ["Lemma 4: zeta' controls spacing cost"]:::proved
+  LS["Lemma 5 (Lemma S):<br/>prime pair upper<br/>sieve"]:::proved
+  LU["Lemma 6 (Lemma U):<br/>comparison<br/>potential"]:::provedOutline
+  HF["Prop. 7: tail<br/>inequality (HF),<br/>pair energy"]:::provedOutline
+  TG["Thm 8 (Theorem G):<br/>pointwise bound,<br/>full cells"]:::provedOutline
+  LZ["Lemma 4: zeta'<br/>controls spacing<br/>cost"]:::proved
 
   %% ---------- Part I results ----------
-  TP["Thm 1: Law IX under RH + P_A"]:::conditional
-  TH["Thm 2: Law IX under RH + S_inf + H_A"]:::conditional
-  CSEP["Cor 3: Law IX under RH + Sep(B), all B >= 1"]:::conditional
-  MORIX["Mori X, Thm 1: Law IX under Sep(B), 1 <= B < 2"]:::conditional
+  TP["Thm 1: Law IX<br/>under RH + P_A"]:::conditional
+  TH["Thm 2: Law IX<br/>under RH + S_inf +<br/>H_A"]:::conditional
+  CSEP["Cor 3: Law IX<br/>under RH + Sep(B),<br/>all B >= 1"]:::conditional
+  MORIX["Mori X, Thm 1: Law<br/>IX under Sep(B), 1<br/><= B < 2"]:::conditional
 
   %% ---------- goal and necessity ----------
-  LAW["GOAL: Law IX under RH alone"]:::open
-  TN["Thm 9 (known): Law IX implies N(T) - N_d(T) = o(T)"]:::proved
-  SIMPLE["Almost all zeros simple: N(T) - N_d(T) = o(T)"]:::open
-  BHB["Bui, Heath-Brown: at least 19/27 simple (to recheck)"]:::proved
+  LAW["GOAL: Law IX under<br/>RH alone"]:::open
+  TN["Thm 9 (known): Law<br/>IX implies N(T) -<br/>N_d(T) = o(T)"]:::proved
+  SIMPLE["Almost all zeros<br/>simple: N(T) -<br/>N_d(T) = o(T)"]:::open
+  BHB["Bui, Heath-Brown:<br/>at least 19/27<br/>simple (to<br/>recheck)"]:::proved
 
   %% ---------- the missing step ----------
-  WALL["MISSING STEP (Wall): few ultra-close pairs in windows"]:::open
-  FA["Formulation A: phase-free window inequality"]:::open
-  FB["Formulation B: log-gap sum o(T)"]:::open
-  MORIC["Mori local condition (C): CENT + EXT"]:::open
-  DOOR["One door: cancellation between shifts, F(alpha) for alpha large"]:::open
-  WEAKH["Roadmap 4: weaken H_A beyond exp(A (log gamma)^(2/3))"]:::open
+  WALL["MISSING STEP<br/>(Wall): few ultra-<br/>close pairs in<br/>windows"]:::open
+  FA["Formulation A:<br/>phase-free window<br/>inequality"]:::open
+  FB["Formulation B:<br/>log-gap sum o(T)"]:::open
+  MORIC["Mori local<br/>condition (C):<br/>CENT + EXT"]:::open
+  DOOR["One door:<br/>cancellation<br/>between shifts,<br/>F(alpha) for alpha<br/>large"]:::open
+  WEAKH["Roadmap 4: weaken<br/>H_A beyond exp(A<br/>(log gamma)^(2/3))"]:::open
 
   %% ---------- Part II ----------
-  ALPHA0["Distinct zero record alpha_0 = 85.7507 %"]:::proved
-  M1["Prop 15: local mass and word means"]:::provedOutline
-  TRP["Prop 16: transport of detector moments"]:::provedOutline
+  ALPHA0["Distinct zero<br/>record alpha_0 =<br/>85.7507 %"]:::proved
+  M1["Prop 15: local<br/>mass and word<br/>means"]:::provedOutline
+  TRP["Prop 16: transport<br/>of detector<br/>moments"]:::provedOutline
   DET["Lemma 17: detector"]:::proved
   ATOM["Lemma 18: atoms"]:::provedOutline
-  LOC["Lemma 19: cost of change of scale"]:::provedOutline
-  CERT["Certificate: exact finite inequalities, Bernstein positivity"]:::proved
-  DENS["Thm 11: short window density at least A"]:::provedOutline
-  WIN["Lemma 13: windows lemma"]:::provedOutline
-  MAIN["Thm 12: -log kappa(x) <= x^1.1661708943"]:::provedOutline
+  LOC["Lemma 19: cost of<br/>change of scale"]:::provedOutline
+  CERT["Certificate: exact<br/>finite<br/>inequalities,<br/>Bernstein<br/>positivity"]:::proved
+  DENS["Thm 11: short<br/>window density at<br/>least A"]:::provedOutline
+  WIN["Lemma 13: windows<br/>lemma"]:::provedOutline
+  MAIN["Thm 12: -log<br/>kappa(x) <=<br/>x^1.1661708943"]:::provedOutline
 
   %% ---------- ruled out ----------
-  RCONT["Ruled out by continuity sieve: zeros of Xi' in pairs, de Branges E = Xi - i Xi', contour of zeta M^2/zeta', Hilbert transform, Motohashi moment, mollified discrete average"]:::ruled
-  RRES["Ruled out by resolution sieve: negative moments in (1/2,1), Banach indicator, Palm anti-concentration, small ball of a-points"]:::ruled
-  RPAR["Ruled out by parity sieve: Selberg type majorants fitted to the kernel"]:::ruled
-  RPHASE["Ruled out by counter-model: phase route with scattered phases"]:::ruled
-  RMRT["Ruled out numerically: cancelling sums of abs(E(k)) separately"]:::ruled
-  RPC["Not the shortest route: pair correlation with error o(1/L) above alpha = 1"]:::ruled
+  RCONT["Ruled out by<br/>continuity sieve:<br/>zeros of Xi' in<br/>pairs, de Branges<br/>E = Xi - i Xi',<br/>contour of zeta<br/>M^2/zeta', Hilbert<br/>transform,<br/>Motohashi moment,<br/>mollified discrete<br/>average"]:::ruled
+  RRES["Ruled out by<br/>resolution sieve:<br/>negative moments<br/>in (1/2,1), Banach<br/>indicator, Palm<br/>anti-<br/>concentration,<br/>small ball of<br/>a-points"]:::ruled
+  RPAR["Ruled out by<br/>parity sieve:<br/>Selberg type<br/>majorants fitted<br/>to the kernel"]:::ruled
+  RPHASE["Ruled out by<br/>counter-model:<br/>phase route with<br/>scattered phases"]:::ruled
+  RMRT["Ruled out<br/>numerically:<br/>cancelling sums of<br/>abs(E(k))<br/>separately"]:::ruled
+  RPC["Not the shortest<br/>route: pair<br/>correlation with<br/>error o(1/L) above<br/>alpha = 1"]:::ruled
 
   %% ---------- edges: Part I ----------
   RH --> LZ

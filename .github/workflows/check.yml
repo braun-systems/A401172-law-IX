@@ -1,0 +1,22 @@
+name: check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Checksums of paper, data and verifier
+        run: sha256sum -c SHA256SUMS
+      - name: Verify certificate archive
+        run: python3 -I code/verify_certificates.py data/certificates_v21.zip
+      - name: Decoy must be rejected
+        run: python3 -I code/verify_certificates.py --selftest data/certificates_v21.zip

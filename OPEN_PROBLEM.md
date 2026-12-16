@@ -18,7 +18,7 @@ Two further formulations of what would suffice, as we read the literature:
 
 **(A) Phase-free window inequality.** Under RH, for every function f in the window class concentrated on a block of length R at height n (log n)^(O(1)), the Weil quadratic form satisfies Q(f) >= exp(-C n) times the squared norm of f, with no assumption of phase coherence between the zeros. Equivalent in spirit: forbid the gluing of a proportion (log log T) / log T of zeros into pairs with spacing exp(-omega n), omega tending to infinity, on a block of that length. Known time-and-band eigenvalue formulas (Landau and Widom type) see only linear sums over zeros, while the number of close pairs is a quadratic statistic, so these formulas do not give it.
 
-**(B) Log-gap sum.** Under RH, the sum of log(1 / |gamma^+ - gamma|) over zeros gamma up to T whose next-zero spacing is below 1/log T is o(T), with a separate contribution o(T / log log T) allowed for multiple zeros. This is the budget form that Mori's argument weighs pairs by (Mori X, Remark 7.7 and the remark after it), and it is equivalent to a statement about the sum of log|zeta'(rho)| or negative moments of zeta'(rho) in the spirit of Gonek and Hejhal. We are not aware of a published attack on (B) in this form.
+**(B) Log-gap sum, normalisation under review.** A budget form of the same wall weighs each close pair by log(1/spacing). Stated naively with the threshold 1/log T it is false for GUE-like zeros (a positive share of normalised spacings lies below 1/(2 pi)), so the threshold has to be much smaller and tied to the window height. The correct normalisation is open; see TASKS.md, task T12.
 
 ## 2. Known necessary conditions
 

@@ -2,19 +2,24 @@
 
 This repository is a public workbench for one precisely stated open problem, Law IX, attached to the OEIS sequence A401172 (https://oeis.org/A401172). Comments, proposals, counterexamples, pull requests and code are welcome.
 
+## Start here
+
+* BLUEPRINT.md : a dependency map of version 21. Every theorem, lemma and hypothesis is a node colored proved, conditional, open or ruled out, with the missing step marked in red.
+* TASKS.md : 15 small tasks, each sized for one evening, from numerical checks with a decoy and Lean 4 sketches to literature questions and counter-model attempts. Claim one by opening an issue with its number.
+
 ## What is A401172
 
 A401172 (https://oeis.org/A401172) is the OEIS entry behind this project. Our work on it studies the smallest eigenvalue kappa(n) of the windowed Weil quadratic form in R. Mori's normalization, and how fast it decays as the window grows.
 
 ## Law IX in one paragraph
 
-Law IX (goal C5 in our internal numbering) states that minus log kappa(n) = (4 pi + o(1)) n as n tends to infinity, that is, the smallest eigenvalue decays like exp(-4 pi n) with the sharp constant 4 pi on the full window. The decay rate is controlled by how closely pairs of zeta zeros can cluster. A necessary condition is that the number of zeros that are not simple is o(T) up to height T. The open question is how to close the gap between this necessary condition and the hypotheses we can currently use.
+Law IX states that minus log kappa(n) = (4 pi + o(1)) n as n tends to infinity, that is, the smallest eigenvalue decays like exp(-4 pi n) with the sharp constant 4 pi on the full window. The decay rate is controlled by how closely pairs of zeta zeros can cluster. A necessary condition is that the number of zeros that are not simple is o(T) up to height T. The open question is how to close the gap between this necessary condition and the hypotheses we can currently use.
 
 ## What is proved (version 21, with hypotheses)
 
 Version 21 proves Law IX with the constant 4 pi under three assumptions: the Riemann hypothesis, simplicity of all zeros above some height, and a weak growth condition on zeta'(rho) at the zeros, namely log+(1/|zeta'(rho)|) <= exp(A (log|gamma|)^(2/3)) for some fixed A > 0. As a corollary, RH together with the separation inequality |gamma - gamma'| >= exp(-(log m)^B) gives the same conclusion for every fixed B >= 1, including B = 2 and every fixed B > 2, which Mori's theorem does not cover. Version 21 does not prove Law IX unconditionally. The proof of one auxiliary statement is given as an outline in the paper; see the paper for exact status labels.
 
-Best known result without extra hypotheses (Part II of version 20 and 21): for all sufficiently large x, minus log kappa(x) <= x^1.1661708943. It is obtained by transporting the verified distinct zero record, a share of 85.7507 percent of zeros that are distinct, to short windows. The share 85.7507 percent is the counter we try to move toward 100 percent.
+Best known result without extra hypotheses (Part II of version 20 and 21): for all sufficiently large x, minus log kappa(x) <= x^1.1661708943. It is obtained by transporting the verified distinct zero share of 85.7507 percent (the value used in version 21; other groups report higher certified shares since then), to short windows. The share 85.7507 percent is the counter we try to move toward 100 percent.
 
 ## Where things are
 

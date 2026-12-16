@@ -19,6 +19,14 @@ Code goes in code/. It must be deterministic (fixed seeds, no clock dependence),
 * Contributions go through independent review: at least one reviewer who did not write the contribution tries to break it before it is merged.
 * The repository owner merges. A merge means the argument passed review, not that the problem is solved; claims of a full solution are announced separately after verification.
 
+## Credit
+
+Every contribution that is used gets credit by name:
+* an entry in CONTRIBUTORS.md with date, commit hash and one line on what it added;
+* a named acknowledgement in the next Zenodo version of the paper;
+* co-authorship of that Zenodo version for a contribution that closes a step of ROADMAP.md or refutes a claim of the paper.
+Proposals and counterexamples that save us from a dead route count as contributions too.
+
 ## Comments and proposals
 
 Use the issue templates for proposals, proof steps, counterexamples and questions, and Discussions for open conversation. A proposal should name the sieve it passes and the cheapest test that could refute it.

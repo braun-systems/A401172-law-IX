@@ -27,6 +27,10 @@ Best known result without extra hypotheses (Part II of version 20 and 21): for a
 * code/ : community verification scripts. A small example checks the certificate checksums.
 * CONTRIBUTING.md, CONTRIBUTORS.md, CODE_OF_CONDUCT.md, LICENSE.
 
+## Cite and archive
+
+The archived, citable version of this work lives on Zenodo: https://zenodo.org/records/25255811 (DOI 10.5281/zenodo.25255811). This repository is the open workbench around it. Citation metadata is in CITATION.cff.
+
 ## How to help
 
 1. Read OPEN_PROBLEM.md, in particular the section "Already ruled out", so that you do not repeat a dead route.

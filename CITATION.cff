@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the Zenodo record."
+title: "Law IX with the Constant 4π under RH and a Weak Condition on ζ′ at the Zeros, Problem IX, OEIS A401172 (Version 21)"
+authors:
+  - family-names: Wiktorowicz
+    given-names: Rafał
+    affiliation: NovaraX
+doi: 10.5281/zenodo.25255811
+url: "https://zenodo.org/records/25255811"
+repository-code: "https://github.com/braun-systems/A401172-law-IX"
+date-released: 2026-12-15

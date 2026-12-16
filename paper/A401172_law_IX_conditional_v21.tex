@@ -1,0 +1,1128 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\sloppy
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+
+\title{Law IX with the Constant $4\pi$ under RH and a Weak Condition on $\zeta'$ at the Zeros,\\
+and the Weil Tail Exponent Below $1.1661708943$\\[4pt]
+\large Problem IX, OEIS A401172, record version 21}
+\author{Rafa\l{} Wiktorowicz (NovaraX), Braun SI with family AI}
+\date{15 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\kappa(n)$ be the smallest eigenvalue of the windowed Weil form in the
+normalization of Mori, and let Law IX with the constant $4\pi$ (called C5 in
+earlier versions) be the statement $-\log\kappa(n)=(4\pi+o(1))n$.
+\emph{Part I (new in this version).} We prove that the Riemann hypothesis,
+simplicity of the zeros above some height, and the bound
+$\log^+(1/|\zeta'(\rho)|)\le\exp(A(\log|\gamma|)^{2/3})$ for the zeros
+$\rho=\tfrac12+i\gamma$ above some height, with a fixed $A>0$, together imply
+Law IX with the constant $4\pi$ on the full window. As a corollary, RH and the
+separation inequality $|\gamma-\gamma'|\ge\exp(-(\log m)^B)$, $m=\max(|\gamma|,|\gamma'|)$,
+imply Law IX for $B=2$ and for every fixed $B>2$; for $1\le B<2$ this is a
+theorem of Mori, while the case $B=2$ and the range $B>2$ are not covered by
+his theorem; he lists the endpoint $B=2$ among his open questions. The type of the implication, separation implies the law $4\pi$, is
+due to Mori; new are the range $B\ge2$ and the condition on $\zeta'$, which
+allows $\log^+(1/|\zeta'(\rho)|)$ to exceed every power of $\log|\gamma|$. The
+gain over separation and counting comes from the explicit formula with its
+prime side and an upper sieve bound for prime pairs. We record separately the
+known converse direction: under RH, Law IX forces all but $o(T)$ of the zeros
+up to height $T$ to be simple.
+\emph{Part II (Version 20, unchanged).} For all sufficiently large $x$,
+$-\log\kappa(x)\le x^{1.1661708943}$, obtained by transporting the kernel
+verified distinct zero record $85.7507\,\%$ to short windows. The record values
+are not changed by this version, and this version does not prove Law IX
+unconditionally.
+\end{abstract}
+
+\section{What is new in Version 21}\label{sec:new}
+
+Version 21 adds Part I (Sections \ref{sec:I-setting} to \ref{sec:I-notverified}).
+Part II (Sections \ref{sec:status} to \ref{sec:notverified}) is the text of
+Version 20 with its numbering of equations kept; its record values, the distinct
+zero share $\alpha_0=0.857507252917251$ ($85.7507\,\%$) and the tail exponent
+$p\le1.1661708943$, are unchanged. Part I is a conditional theorem. Lemmas \ref{lem:Z} and \ref{lem:S} are proved
+in full; Lemma~\ref{lem:U}, Proposition~\ref{prop:HF} and Theorem~\ref{thm:G}
+are given with proof outlines. Part I does not
+prove Law IX from RH alone, and Section~\ref{sec:I-necessity} explains why every
+proof of Law IX has to prove that almost all zeros are simple.
+
+\part*{Part I. Law IX on the full window under a condition on $\zeta'$}
+\addcontentsline{toc}{part}{Part I}
+
+\section{Setting and statements}\label{sec:I-setting}
+
+Throughout Part I we assume RH. A \emph{label} is a zero
+$\rho=\tfrac12+i\gamma$ of $\zeta$ with $\gamma\in\mathbb R\setminus\{0\}$,
+listed as many times as its multiplicity; both signs of $\gamma$ occur, and two
+different labels may have the same ordinate. For real $n$ we put $s=\log n$, and
+for $f\in C_c^\infty((-s/2,s/2))$
+\[
+ F(z)=\int f(u)e^{izu}\,du,\qquad
+ Q(f)=\sum_i|F(\gamma_i)|^2,\qquad
+ \|f\|^2=\int|F(t)|^2\,d\nu(t)=\|f\|_2^2,\qquad d\nu=\frac{dt}{2\pi},
+\]
+and $\kappa(n)=\inf_{f\ne0}Q(f)/\|f\|^2$. This is the normalization of Part II
+with $x=n$, and the window $[\mu^{-1/2},\mu^{1/2}]$ of Mori with $\mu=n$.
+\emph{Law IX with the constant $4\pi$} (C5) means: for every $\eta>0$ we have
+$\kappa(n)\ge e^{-(4\pi+\eta)n}$ for all sufficiently large $n$. Since
+$-\log\kappa(n)\ge4\pi n-O(\log n)$ \cite[abstract]{MoriX}, C5 is the statement
+$-\log\kappa(n)=(4\pi+o(1))n$.
+
+For a label $i$ we define the \emph{spacing cost}
+\[
+ p_i=\sum_{l\ne i,\ |\gamma_l-\gamma_i|<1}\log\frac1{|\gamma_i-\gamma_l|}\in[0,\infty],
+\]
+the sum running over labels; $p_i=\infty$ exactly when the ordinate of $i$ is
+repeated. We use the following hypotheses, each with fixed constants.
+\begin{description}
+\item[(S$_\infty$)] There is $T_s$ such that every zero with $|\gamma|\ge T_s$ is simple.
+\item[(H$_A$)] There are $A>0$ and $T_A$ such that for every zero
+ $\rho=\tfrac12+i\gamma$ with $|\gamma|\ge T_A$
+ \[
+ \log^+\frac1{|\zeta'(\rho)|}\le\exp\bigl(A(\log|\gamma|)^{2/3}\bigr).
+ \]
+\item[(P$_A$)] There are $A>0$ and $T_1$ such that
+ $p_i\le\exp(A(\log|\gamma_i|)^{2/3})$ for every label with $|\gamma_i|\ge T_1$.
+\item[Sep($B$)] For a fixed $B\ge1$ there is $T_{\rm sep}$ such that any two
+ different labels $i\ne j$ with $m=\max(|\gamma_i|,|\gamma_j|)\ge T_{\rm sep}$
+ satisfy $|\gamma_i-\gamma_j|\ge\exp(-(\log m)^B)$.
+\end{description}
+Sep($B$) is the inequality of Mori's separation hypothesis (SEP$_B$)
+\cite[Hypothesis 1.1]{MoriX}, which Mori states for $1\le B<2$; here $B\ge1$ is
+arbitrary but fixed. Two labels of a multiple zero have distance $0$, so Sep($B$)
+implies (S$_\infty$) with $T_s=T_{\rm sep}$, and (P$_A$) implies simplicity of
+the zeros with $|\gamma|\ge T_1$. Nothing is assumed about the finitely many
+zeros below these heights.
+
+\begin{theorem}[Spacing form]\label{thm:P}
+Assume RH and (P$_A$) for some $A>0$. Then Law IX with the constant $4\pi$
+holds: $-\log\kappa(n)=(4\pi+o(1))n$.
+\end{theorem}
+
+\begin{theorem}[Condition on $\zeta'$]\label{thm:H}
+Assume RH, (S$_\infty$) and (H$_A$) for some $A>0$. Then
+$-\log\kappa(n)=(4\pi+o(1))n$.
+\end{theorem}
+
+\begin{corollary}[Separation]\label{cor:sep}
+Assume RH and Sep($B$) for some fixed $B\ge1$. Then
+$-\log\kappa(n)=(4\pi+o(1))n$. In particular this holds for $B=2$ and for every
+fixed $B>2$.
+\end{corollary}
+
+The term $o(1)$ has no explicit rate and no effective threshold is given. For
+$1\le B<2$, Corollary~\ref{cor:sep} is contained in Mori's Theorem 1
+\cite{MoriX}, which also gives the rate $O(\mu^{B/2+\epsilon})$; our argument
+gives no rate. There is no uniformity in $B$: the case $B=B(T)\to\infty$ is not
+covered.
+
+\begin{lemma}[$\zeta'$ controls the spacing cost]\label{lem:Z}
+Assume RH. There is an absolute constant $C$ such that for every simple zero
+$\rho_i=\tfrac12+i\gamma_i$ with $T=|\gamma_i|\ge3$,
+\[
+ p_i\le\log\frac1{|\zeta'(\rho_i)|}+C\log T .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal N$ be the multiset of labels $l\ne i$ with $|\gamma_l-\gamma_i|<1$;
+on RH these zeros lie in the disc $|z-\rho_i|<1$. The function
+\[
+ g(z)=\frac{\zeta(z)}{(z-\rho_i)\prod_{l\in\mathcal N}(z-\rho_l)}
+\]
+is holomorphic in $|z-\rho_i|\le2$, since $|\rho_i-1|>2$ and the divisor of the
+denominator is contained in that of $\zeta$. On the circle $|z-\rho_i|=2$ the
+first factor of the denominator has modulus $2$ and every other factor modulus at
+least $1$. For $\Re z\ge\tfrac14$ and $|\Im z|\ge1$ one has
+$|\zeta(z)|\le2+4|z|$ \cite[Remark 9.2]{MoriX}; for $-\tfrac32\le\Re z<\tfrac14$
+the functional equation $\zeta(z)=\chi(z)\zeta(1-z)$ with
+$|\chi(\sigma+it)|\ll|t|^{1/2-\sigma}$ \cite[\S4.12]{Titchmarsh} gives
+$|\zeta(z)|\ll T^{3}$. By the maximum principle $|g(\rho_i)|\ll T^{3}$. Since
+$g(\rho_i)=\zeta'(\rho_i)\prod_{l\in\mathcal N}(\rho_i-\rho_l)^{-1}$ and, on RH,
+$|\rho_i-\rho_l|=|\gamma_i-\gamma_l|$, we get $|\zeta'(\rho_i)|e^{p_i}\ll T^3$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:H} from Theorem~\ref{thm:P}]
+For $|\gamma_i|=T\ge\max(T_s,T_A,3)$ the zero is simple, and
+Lemma~\ref{lem:Z} with (H$_A$) gives
+$p_i\le\exp(A(\log T)^{2/3})+C\log T\le\exp((A+1)(\log T)^{2/3})$ for large $T$.
+This is (P$_{A+1}$).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:sep} from Theorem~\ref{thm:P}]
+Let $|\gamma_i|=T\ge T_{\rm sep}$. Every label $l\ne i$ with
+$|\gamma_l-\gamma_i|<1$ has $T\le m\le T+1$, so
+$\log(1/|\gamma_i-\gamma_l|)\le(\log(T+1))^B$, and by the Riemann and von
+Mangoldt formula there are $O(\log T)$ such labels. Hence
+$p_i\ll\log T\,(\log(T+1))^B\le\exp((\log T)^{2/3})$ for large $T$, because
+$(B+1)\log\log T-(\log T)^{2/3}\to-\infty$. This is (P$_1$).
+\end{proof}
+
+\section{Three tools}\label{sec:I-tools}
+
+\subsection{An upper sieve bound for prime pairs}
+
+Write $\Lambda$ for the von Mangoldt function.
+
+\begin{lemma}[Lemma S]\label{lem:S}
+There is an absolute constant such that for all $X\ge2$ and $D>0$
+\[
+ \sum_{1\le d\le D}\ \sum_{m\ge1,\ m+d\le X}\Lambda(m)\Lambda(m+d)\ll XD .
+\]
+\end{lemma}
+
+\begin{proof}
+The sum is empty for $D<1$, and for $D>X$ it equals the sum with $D=X$; so let
+$1\le D\le X$ and $X$ be large. Put $z=X^{1/10}$. Terms in which $m$ or $m+d$ is
+a prime power $p^j$ with $j\ge2$ or a prime $p\le z$ contribute at most
+$2D(\sqrt X\log X+z)\log^2X=O(XD)$, since for fixed $d$ each such value of $m$
+or of $m+d$ determines $m$. In the remaining terms $m$ and $m+d$ are primes
+greater than $z$, so $d$ is even, and each term is at most $\log^2X$.
+
+Fix an even $d$ and count $m\le X$ such that $m(m+d)$ has no prime factor
+$p\le z$. Let $\rho(p)$ be the number of residues modulo $p$ with
+$p\mid m(m+d)$: $\rho(p)=1$ for $p\mid d$ and $\rho(p)=2$ otherwise. Put
+$g(p)=\rho(p)/p$ and $h(p)=\rho(p)/(p-\rho(p))$, extended multiplicatively to
+squarefree numbers; $0<g(p)<1$ also for $p=2$ because $d$ is even. By the Chinese
+remainder theorem $\#\{m\le X:e\mid m(m+d)\}=Xg(e)+O(\rho(e))$ for squarefree
+$e$. For real $\lambda_e$ supported on squarefree $e\le z$ with $\lambda_1=1$,
+the indicator of survival is at most $(\sum_{e\mid(m(m+d),P(z))}\lambda_e)^2$,
+where $P(z)=\prod_{p\le z}p$. Summing over $m$ gives the bound
+\[
+ X\sum_{e,f}\lambda_e\lambda_fg([e,f])+O\Bigl(\sum_{e,f}|\lambda_e\lambda_f|\rho([e,f])\Bigr).
+\]
+Since $1/g(p)=1+1/h(p)$, we have $g([e,f])=g(e)g(f)\sum_{r\mid(e,f)}1/h(r)$, and
+the quadratic form equals $\sum_ry_r^2/h(r)$ with $y_r=\sum_{r\mid e}g(e)\lambda_e$.
+Selberg's choice $y_r=\mu(r)h(r)/G(z)$, $G(z)=\sum_{r\le z,\ r\mid P(z)}h(r)$,
+gives the main term $X/G(z)$ and, after M\"obius inversion,
+\[
+ \lambda_e=\mu(e)\,\frac{\prod_{p\mid e}(1+h(p))}{G(z)}
+ \sum_{\substack{r\le z/e,\ r\mid P(z)\\(r,e)=1}}h(r),\qquad\lambda_1=1,\qquad|\lambda_e|\le1,
+\]
+the last because $\prod_{p\mid e}(1+h(p))=\sum_{k\mid e}h(k)$ and the products
+$kr$ are distinct squarefree numbers up to $z$. As $\rho([e,f])\le ef$, the
+remainder is $O(z^4)=O(X^{2/5})$.
+
+For a lower bound for $G(z)$ let $w=z^{1/4}$ and expand
+$\prod_{p\le w}(1+h(p))=\sum_{k\mid P(w)}h(k)$. With the weights $h(k)$ the mean
+of $\log k$ is $\sum_{p\le w}g(p)\log p\le2\log w+O(1)$, by
+$\sum_{p\le w}(\log p)/p=\log w+O(1)$, which follows from Chebyshev's bound. By
+Markov's inequality at least a quarter of the mass lies on $k\le w^4=z$ for large
+$X$, hence
+\[
+ G(z)\ge\tfrac14\prod_{p\le w}(1-g(p))^{-1}
+ \ge\tfrac14\prod_{p\le w}\Bigl(1-\frac1p\Bigr)^{-2}\prod_{p\mid d}\Bigl(1-\frac1p\Bigr)
+ \gg(\log X)^2\prod_{p\mid d}\Bigl(1-\frac1p\Bigr),
+\]
+using $(1-2/p)^{-1}\ge(1-1/p)^{-2}$ for $p\nmid d$, the identity
+$(1-1/p)^{-1}=(1-1/p)^{-2}(1-1/p)$ for $p\mid d$, and
+$\prod_{p\le w}(1-1/p)^{-1}\ge\sum_{k\le w}1/k$. With the weight $\log^2X$ the
+contribution of one even $d$ is therefore
+$\ll X\prod_{p\mid d}p/(p-1)=X\sum_{k\mid d}\mu^2(k)/\varphi(k)$, and
+\[
+ \sum_{d\le D}\sum_{k\mid d}\frac{\mu^2(k)}{\varphi(k)}
+ \le D\sum_k\frac{\mu^2(k)}{k\varphi(k)}
+ =D\prod_p\Bigl(1+\frac1{p(p-1)}\Bigr)=O(D).
+\]
+This proves the lemma.
+\end{proof}
+
+This is the standard Selberg upper sieve (see \cite{HR}) averaged over the
+shifts; only the order of magnitude is used, with no asymptotic, no lower bound
+and no statement about primes in short intervals.
+
+\subsection{The comparison potential}
+
+For $X>0$ put $R_X=4\pi X$ and, for $z=x+iy$,
+\[
+ U_X(z)=\frac12\int_0^{R_X}\Bigl(\Re\sqrt{r^2-z^2}-|y|\Bigr)\frac{dr}{r},
+\]
+with the branch of the square root of nonnegative real part.
+
+\begin{lemma}[Lemma U]\label{lem:U}
+(i) $U_X$ is continuous, harmonic off the real axis, and $0\le U_X\le2\pi X$.
+(ii) On the real axis $U_X(x)=u_X(x)$ with
+\[
+ u_X(x)=\begin{cases}
+ \tfrac12\Bigl(\sqrt{R_X^2-x^2}-|x|\arccos\bigl(|x|/R_X\bigr)\Bigr),&|x|\le R_X,\\
+ 0,&|x|>R_X,
+ \end{cases}
+ \qquad u_X(0)=2\pi X .
+\]
+(iii) The function $G_X(z)=\tfrac12(\log X)|y|+U_X(z)$ satisfies, in the sense
+of distributions, $\Delta G_X=2\pi\rho_X(x)\,dx\otimes\delta_0(y)$ with the signed
+density
+\[
+ 2\pi\rho_X(x)=\log\frac{|x|}{2\pi}-\arcosh\Bigl(\max\Bigl(1,\frac{|x|}{R_X}\Bigr)\Bigr).
+\]
+In particular $\rho_X(x)<0$ for $|x|<2\pi$, and
+$2\pi\rho_X(x)\le\log(|x|/(2\pi))$ for all $x\ne0$.
+\end{lemma}
+
+\begin{proof}[Proof outline]
+(i) Write $\sqrt{r^2-z^2}=p+iq$. Then $p^2$ is the positive root of
+$t^2-(r^2-x^2+y^2)t-x^2y^2$; this quadratic is $-r^2y^2\le0$ at $t=y^2$ and
+nonnegative at $t=(|y|+r)^2$, so $|y|\le p\le|y|+r$, hence
+$0\le(\Re\sqrt{r^2-z^2}-|y|)/r\le1$ and $0\le U_X\le R_X/2=2\pi X$. For $z\ne0$
+the bracket is $O(r^2/|z|)$ as $r\to0$. Harmonicity holds because $r^2-z^2$
+avoids $(-\infty,0]$ in the open half planes. (ii) is a direct integration. (iii)
+For $|x|<r$ the function $\Re\sqrt{r^2-z^2}$ is smooth across the axis, and for
+$|x|>r$ it equals $|y||x|/\sqrt{x^2-r^2}+O(y^2)$. Hence
+$\Delta G_X=[\log X+2\partial_yU_X(x,0^+)]\,dx\otimes\delta_0$ with
+$2\partial_yU_X(x,0^+)=\int_0^{R_X}(\mathbf 1_{r<|x|}|x|/\sqrt{x^2-r^2}-1)\,dr/r$,
+the interchange being justified by
+$\int_0^\infty|\mathbf 1_{r<x}x/\sqrt{x^2-r^2}-1|\,dx=2r$. The substitution
+$r=|x|\sin v$ evaluates the integral and gives the stated density; it is
+continuous at $|x|=R_X$, where both expressions equal $\log(2X)$. The last
+inequality is $\arcosh\ge0$.
+\end{proof}
+
+Only the form of $\rho_X$ displayed in (iii) is used below.
+
+\subsection{Pair energy at large heights}
+
+The following proposition controls the part of $\|f\|^2$ carried by large
+$|t|$. It is the only place where the primes enter.
+
+\begin{proposition}[Tail inequality]\label{prop:HF}
+Assume RH and fix $0<c\le1$. There are $C_R=C_R(c)$ and $C'=C'(c)$ such that for
+all sufficiently large $s$, every $f\in C_c^\infty((-s/2,s/2))$, with
+$T_c=\exp(cs^{3/2})$ and $R=C_Rn/s^3$,
+\begin{equation}\tag{HF}\label{eq:HF}
+ \int_{|t|\ge T_c}|F(t)|^2\,d\nu(t)\le(s+2)e^{-2R}\|f\|^2+e^{C'n/s^3}Q(f).
+\end{equation}
+\end{proposition}
+
+\begin{proof}[Proof outline]
+\emph{(a) Pair energy.} Fix $|t|\ge T_c$ and an interval $J\subset[t-n,t+n]$ of
+length $n/s^6\le H\le n$. Put $V=\log(|t|/(2\pi))$, $X=Hs^3$, $K=\log X$,
+$D=V/K$; then $K=s+O(\log s)$ and $D^2\gg_cs$. With
+$\psi(u)=\sqrt{(1-|u|)_+}$ and $p(z)=\int_{-1}^1\psi(u)e^{iuz}\,du$, the explicit
+formula applied to $y\mapsto p(K(v-y))$ gives for $v\in J$
+\[
+ \sum_\gamma p(K(v-\gamma))=D-\sum_{2\le q\le X}a_q(q^{iv}+q^{-iv})+O(K^{-1}),\qquad
+ a_q=\frac{\Lambda(q)}{K\sqrt q}\,\psi\Bigl(\frac{\log q}K\Bigr),
+\]
+where the archimedean part is replaced by $V$ at a cost $O(1/K)$ and the poles
+cost $O(\sqrt X(1+K|v|)^{-3/2})$. For $A(v)=\sum a_qq^{iv}$, majorizing
+$\mathbf 1_J$ by $2\sinc^2((v-c_J)/H)$, whose transform is supported in
+$[-2/H,2/H]$, leaves only pairs with $|\log(q'/q)|\le2/H$; the diagonal is
+$O(1)$, and splitting the larger argument into ranges $Z/e<q'\le Z=Xe^{-j}$,
+Lemma~\ref{lem:S}, applied with $Z$ in place of $X$ and $2Z/H$ in place of
+its shift range $D$, bounds the rest by $\ll(j+2)Z/(HK^3)$. Summing
+over $j$,
+\[
+ \frac1H\int_J|A(v)|^2\,dv\ll1+\frac X{HK^3}\ll1,\qquad
+ \Bigl|\frac1H\int_JA\Bigr|\ll\frac{\sqrt X}{HK}.
+\]
+After truncating the zero sum to $J$ (cost $O(V^2)$ in $L^2(dv)$) and Plancherel,
+the energy $\mathcal E(J)=\sum_{\gamma,\gamma'\in J}\sinc^2(\tfrac K2(\gamma-\gamma'))$
+over ordered pairs of labels satisfies
+\[
+ \mathcal E(J)\le\frac{HK}{2\pi}D^2\bigl(1+O_c(1/s)\bigr),
+\]
+while $N_J=\#\{\gamma\in J\}=\frac{HV}{2\pi}(1+O(1/V+1/H))$. The relative error
+$O(1/s)$ uses $D^2\gg s$; this is why the threshold $T_c$ is needed.
+
+\emph{(b) Nodes on many scales.} With $b=s^2$, $h=s^{-3}$,
+$K_+=s+\log(2C_R)$ and $m_+=\lceil bK_+/(2\pi)\rceil$, group the labels in each
+cell of $b\mathbb Z$ inside $(t-R,t+R)$ into groups of span less than $h$, keep
+at most $m_+$ group starts per cell and delete the first kept point of each
+cell; the remaining points $x_j$ (shifted by $-t$) are $h$ separated and at most
+$\frac{K_++1}{2\pi}|U|+O(sb)$ of them lie in any interval $U$. Two lower bounds
+for the energy of a cell, one from the groups and one from Cauchy's inequality
+with Lebesgue measure for the positive definite kernel $\sinc^2$, combined by
+their maximum, and (a) give at least $\frac H{2\pi}(K-C_1)$ kept points in every
+union $J$ of full cells of length at least $n/s^6$, with $C_1$ independent of
+$C_R$. Hence, with $Y=n/s^3$,
+\[
+ \#\{j:|x_j|<v\}\ge\frac v\pi\bigl(s+\log(v/Y)-C_2\bigr)\qquad(Y/s^2\le v\le R),
+\]
+and the same with $C_2+1$ after deleting any one point.
+
+\emph{(c) Interpolation.} Let $\tau=s/2+1$, $H_t(z)=F(t+z)\sinc z$, $h_t$ its
+inverse transform (support in $[-\tau,\tau]$), $A$ holomorphic in $|z|<R$ with
+$\Re A=\tau|\Im z|$ on $|z|=R$, so $A(0)=(s+2)R/\pi$, and let $B$, $B_j$ be the
+Blaschke products of the disc with zeros $x_i$, all $i$ or all $i\ne j$.
+Integrating the counting bound of (b) against $dv/v$ gives
+$e^{A(0)}|B(0)|\le e^{-R}$ and $e^{A(0)}|B_j(0)|\le e^{-R}$ once
+$\log C_R=C_2+10$. For real $x,y$ the Green function of the disc is
+$G_R(x,y)=\log\frac{R^2-xy}{R|x-y|}$, and exactly
+$\Re A(x)=\frac{s+2}{2\pi}\int_{-R}^RG_R(x,y)\,dy$; together with the upper count
+of (b) this gives $e^{-\Re A(x_j)}|B_j(x_j)|^{-1}\le e^{O(R)}$. The maximum
+principle applied to $(H_te^{-A}-P_*)/B$, with $P_*$ the interpolant through the
+values at the nodes, yields
+\[
+ |F(t)|^2\le2(s+2)e^{-2R}\|h_t\|_2^2+e^{O(R)}\sum_\gamma|F(\gamma)|^2\sinc^2(\gamma-t).
+\]
+Since $\int\|h_t\|_2^2\,d\nu(t)=\tfrac12\|f\|^2$ and
+$\int\sinc^2(\gamma-t)\,d\nu(t)=\tfrac12$, integrating over $|t|\ge T_c$ gives
+\eqref{eq:HF}. For $c<1$ the constants $C_1,C_2$ depend on $c$ but not on $C_R$,
+which is chosen afterwards.
+\end{proof}
+
+\section{A pointwise bound on the central range}\label{sec:I-G}
+
+Fix $0<\delta<1/100$ and put $X=ne^{4\delta}$, so that $\log X=s+4\delta$, and
+\[
+ a=n/s^5,\qquad b=n/s^7,\qquad L_\delta=10+4e^{40}/\delta .
+\]
+Cells are $J=[kb,(k+1)b)$, $k\in\mathbb Z$, and $J^-$ is $J$ with one unit
+removed at each end. For a cell let
+$m_J=\max\{0,\lceil\int_J\rho_X(x)\,dx-\delta b/(2\pi)\rceil\}$ with $\rho_X$ from
+Lemma~\ref{lem:U}.
+
+\begin{theorem}[Theorem G, full cells]\label{thm:G}
+Assume RH. Let $t\in\mathbb R$ and let $\mathcal G$ be a set of labels in the
+sets $J^-$ of the cells $J$ meeting $[t-L_\delta n,t+L_\delta n]$ such that
+\begin{enumerate}
+\item[(G-a)] $\#(\mathcal G\cap J^-)\ge m_J$ for each of these cells, and
+\item[(G-b)] $\sum_{l\in\mathcal G,\ l\ne i,\ |\gamma_l-\gamma_i|<1}\log(1/|\gamma_i-\gamma_l|)\le\delta n$ for each $i\in\mathcal G$.
+\end{enumerate}
+Then, with $Q_t(f)=\sum_{i\in\mathcal G}|F(\gamma_i)|^2$, for every $f$,
+\begin{equation}\tag{G}\label{eq:G4}
+ |F(t)|^2\le e^{-2n}\|f\|^2+\exp\bigl(2u_X(t)+2\delta n+o_\delta(n)\bigr)Q_t(f),
+\end{equation}
+where $o_\delta(n)$ is uniform in $t$, $\mathcal G$ and $f$.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Normalize $\|f\|=1$ and assume $|F(t)|>e^{-n}$. Put $k=\lceil n\rceil$,
+\[
+ B(z)=F(z)\,\sinc\Bigl(\frac{\delta(z-t)}{2k}\Bigr)^k,\qquad
+ G(z)=(s/2+\delta)|y|+U_X(z)=G_X(z)-\delta|y|,
+\]
+and let $v=(\log|B|-G)*\varphi_a$ for a smooth radial mollifier $\varphi_a$ at
+scale $a$. By Lemma~\ref{lem:U}, $\Delta G/(2\pi)=(\rho_X(x)-\delta/\pi)\,dx\otimes\delta_0$
+and the oscillation of $G$ on discs of radius $50a$ centred within $a$ of the
+axis is $E_0=O(sa)$, so $sE_0=o(n)$.
+
+\emph{Maximum point.} Cauchy's inequality on the support of $f$ and two bounds for
+$\sinc$ give
+$\log|B(z)|-G(z)\le\tfrac12\log s-\tfrac\delta2|y|-k\log^+(\delta|z-t|/(2k))$.
+Hence $v$ attains its maximum $M$ at some $z_*$; off the strip $|y|\le a$ the
+function $v$ is subharmonic, so $|\Im z_*|\le a$; beyond distance
+$(L_\delta-1)n$ from $t$ the power of $\sinc$ costs more than $39n$, so
+$|\Re z_*-t|\le(L_\delta-1)n$; and $M\ge\log|F(t)|-u_X(t)-O(E_0)$.
+
+\emph{Local Jensen bound.} With $W=M+G(z_*)$, Jensen's formula in a disc of
+radius $32a$ and Harnack's inequality give, in a disc of radius $8a$ around a
+point $p$ within $a$ of $z_*$,
+$\log|B(z)|\ge W-O(E_0)+\sum_{\beta\in\mathcal Z}\log(|z-\beta|/(50a))$, where
+$\mathcal Z$ is a set of $O(E_0)$ zeros of $B$.
+
+\emph{Blocks and interpolation.} In every cell meeting $[\Re z_*-3a,\Re z_*+3a]$
+choose $m_J$ labels of $\mathcal G$; they have distinct ordinates by (G-b). Link
+them into blocks through gaps smaller than $4n^{-4}$; a block has at most $m_J=O(sb)$
+points and diameter less than $1$. If the $n^{-4}$ neighbourhood of some block
+with $m$ points contains $l<m$ zeros of $B$, let $P$ be their monic polynomial.
+Lagrange's formula for the leading coefficient,
+$1=\sum_{i}P(x_i)\prod_{j\ne i}(x_i-x_j)^{-1}$ over $l+1$ points of the block,
+and (G-b) give a point with $|P(x_i)|\ge e^{-\delta n}/(l+1)$, hence a label
+$i\in\mathcal G$ with
+\[
+ \log|F(\gamma_i)|\ge\log|B(\gamma_i)|\ge W-\delta n-o_\delta(n)
+ \ge M-\delta n-o_\delta(n)\ge\log|F(t)|-u_X(t)-\delta n-o_\delta(n),
+\]
+using $G\ge0$; this is \eqref{eq:G4}. If no block is deficient, every cell carries at least
+$m_J\ge\int_J(\rho_X-\delta/(2\pi))\,dx$ zeros of $B$ near the chosen points, and
+Jensen's formula for the smoothed kernel
+$K_a^*=\log^+(2a/|\cdot|)*\varphi_a$ together with the maximality of $v$ at
+$z_*$ gives
+\[
+ 0\ge\sum_{B(\beta)=0}K_a^*(z_*-\beta)-\int K_a^*(z_*-x)\Bigl(\rho_X(x)-\frac\delta\pi\Bigr)dx
+ \ge\frac\delta{2\pi}\int K_a^*(z_*-x)\,dx-O(sb)>0,
+\]
+since $\int K_a^*(z_*-x)\,dx\gg a$ and $sb=o(a)$; a contradiction.
+\end{proof}
+
+Theorem~\ref{thm:G} is the case without deficits of a more general inequality in
+which some cells may carry fewer than $m_J$ labels; only this case is needed
+here.
+
+\section{Proof of Theorem \ref{thm:P}}\label{sec:I-proof}
+
+Let $\eta>0$. Choose $0<\delta<1/100$ with $4\pi e^{4\delta}+2\delta<4\pi+\eta/2$,
+and $0<c<1$ with $Ac^{2/3}<1$. Put $T_c=\exp(cs^{3/2})$.
+
+\emph{Step 1: spacing costs up to $3T_c$.} For labels with
+$T_1\le|\gamma_i|\le3T_c$, (P$_A$) gives
+\[
+ p_i\le\exp\bigl(A(cs^{3/2}+\log3)^{2/3}\bigr)=n^{Ac^{2/3}+o(1)}=o(n),
+\]
+so $p_i\le\delta n$ for all large $n$.
+
+\emph{Step 2: full cells.} Let $|t|\le T_c$. The cells meeting
+$[t-L_\delta n,t+L_\delta n]$ lie in $[-2T_c,2T_c]$ because
+$L_\delta n+b=o(T_c)$. Let $\mathcal G$ consist of all labels with
+$|\gamma_i|\ge T_1$ in the sets $J^-$ of these cells; at most a fixed number
+$K_0$ of labels is left out. (G-b) holds because the sum in (G-b) is at most
+$p_i$. For (G-a), the Riemann and von Mangoldt formula gives
+$N_J=\#\{i:\gamma_i\in J^-\}=\frac1{2\pi}\int_J\log\frac{|x|}{2\pi}\,dx+O(s^{3/2})$,
+the error including the two removed units. If $m_J>0$, the inequality
+$2\pi\rho_X(x)\le\log(|x|/(2\pi))$ of Lemma~\ref{lem:U} gives
+\[
+ N_J-K_0-m_J\ge\frac{\delta b}{2\pi}-O(s^{3/2})-1-K_0>0
+\]
+for large $n$, since $b=n/s^7$. If $m_J=0$ there is nothing to check.
+
+\emph{Step 3: integration.} Theorem~\ref{thm:G} applies for every $|t|\le T_c$,
+and $Q_t(f)\le Q(f)$, $u_X(t)\le2\pi X=2\pi e^{4\delta}n$. Integrating
+\eqref{eq:G4} over $|t|\le T_c$ with respect to $d\nu$ and adding
+\eqref{eq:HF},
+\[
+ \|f\|^2\le\Bigl(\frac{T_c}\pi e^{-2n}+(s+2)e^{-2R}\Bigr)\|f\|^2
+ +\Bigl(\frac{T_c}\pi\exp\bigl((4\pi e^{4\delta}+2\delta)n+o_\delta(n)\bigr)+e^{C'n/s^3}\Bigr)Q(f).
+\]
+Since $\log T_c=cs^{3/2}=o(n)$ and $R=C_Rn/s^3\to\infty$, the coefficient of
+$\|f\|^2$ on the right is $o(1)$, and for large $n$
+\[
+ \kappa(n)\ge\exp\bigl(-(4\pi e^{4\delta}+2\delta)n-o_\delta(n)\bigr)\ge e^{-(4\pi+\eta)n}.
+\]
+No restriction on $f$ was used beyond its support. With the lower bound
+$-\log\kappa(n)\ge4\pi n-O(\log n)$ this proves Theorem~\ref{thm:P}. \qed
+
+\section{The converse direction: Law IX needs almost all zeros simple}\label{sec:I-necessity}
+
+Let $N_d(T)$ be the number of distinct zeros $\rho=\tfrac12+i\gamma$ with
+$0<\gamma\le T$ and $N(T)$ their number with multiplicity.
+
+\begin{theorem}[Necessity; known]\label{thm:N}
+Assume RH. If $-\log\kappa(n)\le(4\pi+o(1))n$, then
+\[
+ N(T)-N_d(T)=\sum_{0<\gamma\le T\ \text{distinct}}(m_\gamma-1)=o(T).
+\]
+\end{theorem}
+
+This implication is stated in \cite[Corollary 4(a)]{RS91}, proved by Mori
+\cite[Corollary 8.4(b)]{MoriS} (as cited in \cite{Mori}), and proved in
+Version 19 of this record (Theorem A) \cite{Prev}. We include it as a separate
+statement because it delimits Part I. The mechanism is that $Q(f)$ sees the
+zeros only through their distinct ordinates: a zero of multiplicity $m$ is one
+sampling node with weight $m=O(\log T)$, so each extra copy is a lost node, and
+for zeros up to height of order $n$ every lost node costs a fixed exponential
+factor (compare \cite[Theorem 3]{RS91}, as cited in \cite{Mori}).
+In the same direction Mori proves \cite[Theorem B]{Mori} that
+$-\log\kappa(n)\le n^A$ for large $n$ forces $\liminf N_d(T)/N(T)\ge1/A$.
+
+\begin{remark}
+(1) By Theorem~\ref{thm:N}, a proof of Law IX from RH alone would prove that all
+but $o(T)$ of the zeros up to height $T$ are simple, a proportion $1-o(1/\log T)$.
+Under RH the known proportions of simple zeros are fixed constants below one, for
+example $19/27$ \cite{BHB}. The simplicity hypothesis in Theorems \ref{thm:P},
+\ref{thm:H} and Corollary~\ref{cor:sep} therefore cannot be dropped without
+proving a statement of this strength.
+(2) The hypotheses of Part I ask for simplicity of \emph{all} zeros above some
+height together with (H$_A$) or (P$_A$); the necessary condition of
+Theorem~\ref{thm:N} asks only for an excess $o(T)$. We do not close this gap.
+\end{remark}
+
+\section{Relation to the literature}\label{sec:I-literature}
+
+\emph{Known.} Mori proved Law IX with the rate $O(\mu^{B/2+\epsilon})$ under RH
+and (SEP$_B$) for $1\le B<2$ \cite[Theorem 1]{MoriX}, and showed that RH,
+$\zeta'(\rho)\ne0$ and $|\zeta'(\rho)|^{-1}\le\exp((\log|\gamma|)^{B_1})$ with
+$B_1<2$ above some height imply (SEP$_B$) for every $B\in(\max(1,B_1),2)$
+\cite[Remark 9.2]{MoriX}. So the type of implication, separation or a bound
+for $1/|\zeta'(\rho)|$ implies the law $4\pi$, is due to Mori. Under RH alone
+Mori proves $-\log\kappa(n)\le Cn^{6/5}\log n(1+\log\log n)$ \cite{Mori}.
+
+\emph{New here.} (a) The case $B=2$ and every fixed $B>2$ of
+Corollary~\ref{cor:sep}. Mori writes that the case $B=2$ is not covered and is
+not called a threshold \cite[Remark 8.3(1)]{Mori}, and lists the endpoint $B=2$
+and the scales between the ranges $B<2$ and $B>2$ among the open questions
+\cite[\S9, item (8)]{Mori}. (b) The condition (H$_A$): Mori's Remark 9.2 needs
+$\log^+(1/|\zeta'(\rho)|)\le(\log|\gamma|)^{B_1}$ with $B_1<2$, while (H$_A$)
+allows $\exp(A(\log|\gamma|)^{2/3})$, larger than every power of $\log|\gamma|$.
+We do not claim that our hypotheses are weaker than Mori's in every respect;
+Corollary~\ref{cor:sep} contains the qualitative part of his Theorem 1, without
+his rate.
+
+\emph{Where the gain comes from.} For every $B>2$ Mori constructs a symmetric
+set $\Gamma_c$ of simple points with the counting of $\zeta$ that satisfies the
+inequality of (SEP$_B$) and has $-\log\lambda_*\ge\mu^{B/2-\epsilon}$
+\cite[Theorem 8.2]{Mori}. So for $B>2$ Corollary~\ref{cor:sep} cannot follow from
+separation and counting alone. In our proof the only step that uses more than
+counting is the pair energy bound in Proposition~\ref{prop:HF}(a), which comes
+from the explicit formula with its prime side and from Lemma~\ref{lem:S}. As a
+consistency check, not part of the proof, we computed the corresponding energy
+for clusters of $m$ points with spacing $\exp(-V^B)$ at heights $e^V$: the
+analogue of (a) holds for $\Gamma_c$ only when $\log V\ge K/2$, that is above
+heights of order $\exp(\sqrt n)$, and fails in the band
+$\exp(cs^{3/2})\le t<\exp(\sqrt n)$, where (a) is used for $\zeta$; where the
+ratio $K/(2\log V)$ is large, the excess is a factor of about that size. The
+cost of the clusters of $\Gamma_c$ exceeds $n$ only at heights where our proof
+uses (a), so the model is excluded exactly by the arithmetic step. This bears on
+the question in \cite[\S9, item (8)]{Mori} about point sets satisfying an
+explicit formula with a prime side.
+
+\emph{Search.} On 15 December 2026 we searched arXiv, Zenodo (all records of
+Mori up to 27 November 2026) and the rStation archive of the Riemann hypothesis
+problem for an implication from RH and a condition on $\zeta'$ or on separation
+to Law IX beyond the range of \cite{MoriX}, and found none. This search is not
+exhaustive and does not cover unpublished work.
+
+\section{What is checked and what is not yet verified in Part I}\label{sec:I-notverified}
+
+\emph{Checked.} The argument of Part I went through several rounds of
+internal adversarial review. One round checked the whole chain
+(Proposition~\ref{prop:HF}, Theorem~\ref{thm:G}, Steps 1 to 3 and the
+reduction from separation); a second round checked
+Proposition~\ref{prop:HF} by a different method, running Mori's model through the
+chain; a third round checked Lemma~\ref{lem:S} and Lemma~\ref{lem:U} line by
+line. None found a failing step in the chain used here. Numerical sanity checks, which are not part of
+the proof and are not included as certificates: on the $8577$ zeros with
+ordinates in $[47000,53000)$ the pair energy computed from the zeros and the
+same quantity computed from the prime side agree with relative difference at
+most $2.2\cdot10^{-4}$ for $K=4,\dots,8$ (at this height $D^2<s$, so this tests
+the mechanism and the normalization, not the range of the proposition); on a
+test grid of six values of $X$ from $100$ to $2\cdot10^6$ and up to eight values
+of $D$ with $1\le D<X$ (the largest ranges of $d$ sampled), the ratio of the sum
+in Lemma~\ref{lem:S} to $XD$ was at most about $1.01$; and the identities of Lemma~\ref{lem:U} hold at
+$X=3$ to $6\cdot10^{-25}$ (closed form) and $7\cdot10^{-9}$ (density), while
+deliberately wrong variants fail by factors of order one or more.
+
+\emph{Not yet verified.}
+\begin{itemize}
+\item Part I is a written argument with proof outlines; it has not been peer
+reviewed and has not been formalized in Lean. The last review round re-read
+Lemmas \ref{lem:S} and \ref{lem:U} in full and relied on the earlier round for
+the node selection and interpolation in Proposition~\ref{prop:HF}(b), (c), for
+the blocks and the local Jensen bound in Theorem~\ref{thm:G}, and for the
+normalization of the explicit formula in Proposition~\ref{prop:HF}(a).
+\item No rate in $o(n)$ and no effective height threshold are given.
+\item Theorem~\ref{thm:N} is quoted from the literature and from Version 19; the
+papers \cite{RS91} and \cite{MoriS} were not reread for this version.
+\item The novelty statement rests on the search described in
+Section~\ref{sec:I-literature} and on our reading of \cite{MoriX} and \cite{Mori}.
+\item RH enters through L.~Alp\"oge's 2026 Lean proof, which is under review;
+Mori's preprints have not been peer reviewed.
+\end{itemize}
+
+\part*{Part II. The Weil tail exponent below $1.1661708943$ (Version 20)}
+\addcontentsline{toc}{part}{Part II}
+
+This part reproduces the text of Version 20; its equations keep their numbers,
+while theorems and lemmas are renumbered. Its
+inputs are RH, through L.~Alp\"oge's 2026 Lean proof (under review), and the
+absence of zeros of Dirichlet $L$-functions to the right of the critical line in
+the range recorded on the verification page maintained by A.~Sutherland at MIT;
+without the latter input the argument of Part II is conditional on GRH for
+Dirichlet $L$-functions.
+
+\section{Result and status}\label{sec:status}
+
+Let $\alpha_0=857507252917251/10^{15}$ be the fraction of the NovaraX entry on
+the public leaderboard \url{https://www.riemannzeta.fun/}. Write $A$ for the
+\emph{exact} value $\mathrm{trace}+\mathrm{BP}-\mathrm{EI}$ of the record
+computation. The attached certificate checks in rational arithmetic
+\[
+  A=0.857507252917251020459659\ldots>\alpha_0,\qquad A-\alpha_0=2.0459659\ldots\cdot 10^{-17}.
+\]
+For an interval $I$ and $h>0$ let $p_h(I)$ be the largest number of zero
+ordinates in $I$ with mutual distances at least $h$; from a multiple zero at most
+one copy may be taken.
+
+\begin{theorem}[Short window density]\label{thm:density}
+Assume the inputs listed at the beginning of Part II. For $H=e^K$ and $h=K^{-1000}$,
+\begin{equation}\label{eq:1}
+ \liminf_{K\to\infty}\ \inf_{Y\ge H}\ \frac{2\pi\,p_h([Y,Y+H])}{HK}\ \ge A .
+\end{equation}
+\end{theorem}
+
+For $s=\log x$ and $F(t)=\int_{-s/2}^{s/2}f(u)e^{itu}\,du$ we use the
+normalization of Mori \cite{Mori}:
+\[
+ \kappa(x)=\inf_{0\ne f\in C_c^\infty((-s/2,s/2))}
+   \frac{\sum_\gamma |F(\gamma)|^2}{\|f\|_2^2},
+\]
+where both signs of ordinates and full multiplicities are counted.
+
+\begin{theorem}[Weil tail exponent]\label{thm:main}
+Under the same inputs, for all sufficiently large $x$,
+\begin{equation}\label{eq:2}
+ \boxed{\ -\log\kappa(x)\ll x^{p_0}\log x\,(1+\log\log x),\qquad p_0=1/\alpha_0=1.16617089429621358005\ldots\ }
+\end{equation}
+Rounding up to ten decimals, $p=\lceil 10^{10}p_0\rceil/10^{10}=1.1661708943$ and
+$p_0<p<1/0.857507$. Since the gap is strict, the logarithmic factor and the
+constant are absorbed, so $-\log\kappa(x)\le x^{1.1661708943}$ for all large $x$;
+equivalently $\kappa(x)\ge\exp(-x^{1.1661708943})$.
+\end{theorem}
+
+We give no effective height threshold. The density in \eqref{eq:1} is measured
+against $H\log H/(2\pi)$; with $H=Y^\lambda$ it means a share of at least
+$\lambda A-o(1)$ among the labels in the window. A share $A$ without the factor
+$\lambda$ in arbitrarily short windows would be a stronger statement, which we do
+not claim.
+
+This is a mathematical argument offered for independent checking. The Lean and
+nanoda attestation attached in the data concerns the \emph{global} record
+$\alpha_0$; the new analytic transport and \eqref{eq:1} have not been
+formalized. The attached certificate checks the finite inequalities that occur
+in the proof. Section~\ref{sec:notverified} lists what is not yet verified.
+
+\paragraph{Relation to earlier versions.} Version 18 of this record proved
+(Theorem A) that on RH the law $-\log\kappa(n)\le 4\pi n+\eta(n)$ forces
+$E(T)=o(T)$, and gave the counter $p=85.745984872\,\%$ for the central window.
+The present version moves in the complementary direction: it converts the
+current distinct zero record into an upper bound for the growth of
+$-\log\kappa$ along all heights.
+
+\section{From short window density to the exponent}\label{sec:windows}
+
+\begin{lemma}[Windows lemma]\label{lem:windows}
+Let $0<\alpha\le 0.857508$, $C\ge 3$ fixed, $K\to\infty$, $H=e^K$, $h=K^{-C}$.
+Suppose
+\begin{equation}\tag{O1}\label{eq:O1}
+ \frac{2\pi p_h([Y,Y+H])}{HK}\ge\alpha-o(1)\quad\text{uniformly for}\quad K\le\log Y\le 1.051K.
+\end{equation}
+Then for every fixed $p>1/\alpha$ and all sufficiently large $x$
+\begin{equation}\tag{O2}\label{eq:O2}
+ -\log\kappa(x)\ll_{\alpha,C,p} x^p\log x\,(1+\log\log x).
+\end{equation}
+\end{lemma}
+
+\begin{proof}[Proof outline]
+\emph{Higher positions.} In Mori's Corollary 3.8, (9) \cite[p.~12]{Mori} take
+the scale parameter $K$, $\eta=K^{-1/2}$, $I=[Y,Y+H]$, $L=\log(2+Y+H)$, $r=L/K$.
+For $Y\ge H$ we have $L\ge K$, $h\le\eta/K$, and as in the proof of his Lemma
+3.12 both errors $\delta_I,\varepsilon_I$ are $O(1/K)$ uniformly in $L$. With
+$N_0=HL/(2\pi)$ and $\rho=r+1/(3r)$ the Fej\'er test gives
+\[
+ \frac{2\pi p_h(I)}{HK}\ge
+ \begin{cases}
+ (3r-r^2-1/3)/2-O(1/K), & 1\le r\le 3/2,\\
+ r^2/(r^2+1/3)-O(1/K), & r\ge 3/2.
+ \end{cases}
+\]
+The first function increases to $3/2$ and equals $5145197/6000000>0.857508$ at
+$r=1.051$; the second increases from $27/31$. Hence \eqref{eq:O1} for
+$\log Y\le 1.051K$ extends to all $Y\ge H$. (At $r=1.05$ the first branch gives
+only $0.85708333\ldots$; the smallest threshold is
+$r_0(\alpha)=\tfrac12(3-\sqrt{23/3-8\alpha})=1.05094303\ldots$ for
+$\alpha=\alpha_0$.)
+
+\emph{One sample set and one deficit.} Put $K=ps$, $d=(s+1)/(2\pi)$. Since
+$p\alpha>1$, for large $s$ every block above has $p_h(I)\ge(d+1)H$. By Mori
+\cite[\S2.2, (X2) and (X3), pp.~6 and 7]{Mori} there is a single set $\Gamma$
+of ordinates separated by $h$ with $\#(\Gamma\cap I)\ge p_h(I)-1$ for every
+bounded interval. On negative blocks we use the symmetry of the number $p_h$.
+Opening one end of each block loses at most one further point, so every block of
+a disjoint grid outside $[-H,H]$ carries at least $dH$ points. For any bounded
+interval $J$, skipping a centre of length at most $2H$ and at most two
+incomplete boundary blocks,
+\[
+  \#(\Gamma\cap J)\ge d|J|-D,\qquad D=4dH.
+\]
+This is a variant of Mori's Proposition 4.4 \cite[p.~14]{Mori}; its hypothesis
+(12) covers all lengths above a threshold, so the deficit for a single length is
+derived separately here. The set $\Lambda=s\Gamma/(2\pi)$ has separation
+$q=sh/(2\pi)\in(0,1]$ and at least $(1+1/s)|J|-D$ points in every $J$. Apply
+(X3) to $\Lambda$ with excess $1/s$ and to $G(v)=F(2\pi v/s)\in PW_\pi$, with
+$\|G\|_2^2=s\|f\|_2^2$ by Plancherel. All samples in $\Gamma$ enter the sum
+defining $\kappa(x)$, so for absolute constants $c_{\rm VH},v_{\rm VH}$ from
+(X3)
+\[
+ -\log\kappa(x)\le c_{\rm VH}-\log s+(D+3)\bigl(2\log(1/q)+4\log s+v_{\rm VH}\bigr).
+\]
+Here $D=O(sx^p)$ and $\log(1/q)=(C-1)\log s+C\log p+\log(2\pi)$, which gives
+\eqref{eq:O2}.
+\end{proof}
+
+\begin{remark}
+A uniform error $o(1)$ alone does not give the exponent $p=1/\alpha$ itself. We
+obtain \eqref{eq:O1} with $\alpha=A$ and use the strict inequality $A>\alpha_0$,
+which lets us apply the lemma with $p=1/\alpha_0>1/A$. Mori's Theorem B gives the
+necessary condition in the direction from exponent to density; for the direction
+used here we use his (X2), (X3) and the deficit construction of \S4. We do not
+invert implication B.
+\end{remark}
+
+\section{Moments in short windows}\label{sec:moments}
+
+Fix a window $[Y,Y+H]$ with $1\le r_K=\log Y/K\le 1.051$, pass to a subsequence
+$r_K\to r$, and put $T=Y$, $L=\log T$, $\lambda=1/r$. Write
+\[
+ \avg{U}=\frac{2\pi}{HL}\sum_{\gamma\in[Y,Y+H]}U(1/2+i\gamma),
+\]
+summing with multiplicities. Fix exponents
+\begin{equation}\label{eq:3}
+ 1/2\le\psi<\lambda,\qquad 0<\theta<\lambda-1/2,
+\end{equation}
+and a constant $\lambda'\in(\max(\psi,\theta+1/2),\lambda)$ with $\lambda'>3/4$;
+on the tail of the subsequence $H\ge T^{\lambda'}$. All errors below concern fixed
+exponents; only after the limit in height do we pass to the boundary lengths.
+
+\begin{proposition}[Local mass and word means]\label{prop:M1}
+Assume RH. Let $T\to\infty$, $T\le Y\le 2T$, $0<H\le T$, and fix
+$0<\psi<1$, $\delta>0$ with $T^\psi\le HT^{-\delta}$. Let $W(t)=w((t-Y)/H)$ with a
+fixed real $w\in C_c^\infty((-1/2,3/2))$ or $w=\mathbf 1_{[0,1]}$, $m_w=\int w$,
+and $[f]_w=\frac{2\pi}{HL}\sum_\gamma W(\gamma)f(1/2+i\gamma)$. For two regular
+words $A,C$ of length at most $1$ each, with values $U,V$ at parameters
+$\psi,T$ and dilated kernels $K_A,K_C$, uniformly in $Y,H$:
+\begin{equation}\tag{M1}\label{eq:M1}
+ [1]_w=m_w+O_{\delta,w}(1/L),\qquad
+ [\Re(U\overline V)]_w=m_w\,\mathrm{pairing}(K_A,K_C)+o(1).
+\end{equation}
+\end{proposition}
+
+\begin{proof}[Proof outline]
+For real arrays $a,c$ supported on $[1,X]$, $X\le HT^{-\delta}$, with
+$E_a^2=\sum a_n^2/n$, $E_c^2=\sum c_n^2/n$, put
+\[
+ S_1=\sum_{n\le X}\frac{a_nc_n}{n},\quad
+ S_2=\sum_{\substack{q\ge2,\,n\ge1\\ qn\le X}}\frac{\Lambda(q)}{qn}(a_{qn}c_n+a_nc_{qn}),\quad
+ B(a,c)=S_1-S_2/L .
+\]
+The core identity is the local mean value formula
+\begin{equation}\tag{M3}\label{eq:M3}
+ [\Re(U\overline V)]_w=m_w B(a,c)+O_{\delta,w}(E_aE_c/L).
+\end{equation}
+It follows from the Weil explicit formula (in the form of Rudnick and Sarnak)
+applied to the test function $P(z)=\widetilde W(z)e^{iz\omega}$, after cutting
+the transform with a bump $\eta$ equal to $1$ on $[-1/8,1/8]$. Exact resonances
+$m=qn$ produce $m_w(S_1-S_2/L)$ because $|\log(m/(qn))|\ge 1/(2X)$ otherwise,
+which exceeds the support radius $1/(4X)$. The pole terms are
+$\ll E_aE_cX^{3/2}L^b/H=o(H)$, the gamma term is $\ll HE_aE_c$ via a majorant
+that uses no moment over zeros, and sums over zeros are controlled by the local
+count $O(\log(3+|t|))$ of zeros in $(t,t+1]$. The first line of \eqref{eq:M1}
+then agrees with the classical $N(Y+H)-N(Y)=(H/2\pi)\log(Y/2\pi)(1+O(1/L))$.
+The arithmetic limits are the two global limits \texttt{sigma\_limits} and
+their difference \texttt{pairing\_eq\_sum} of the public titan20 proof (lines
+91460 to 91513 of the Lean text, counting line feeds from 1); these statements
+contain no weight, window or height, so they transfer unchanged. A dilation
+computation gives $\mathrm{pairing}(\mathrm{dilate}\,\psi)=P_1-\psi P_2$, so for
+a word concentrated in one degree $O_\psi=(1-\psi)O_0+\psi O_1$.
+\end{proof}
+
+With $v=(v_a)_{1\le a\le 249}$ the coordinate vector of the record tables and
+$D_j=\zeta'B_{P_j}/L$, $P_j(u)=u^j$, $1\le j\le6$, with a mollifier of length
+$T^\theta$, we need three limits:
+\begin{equation}\label{eq:4}
+\begin{aligned}
+ \avg{\Re(U\overline V)}&=O_{UV}(\psi)+o(1),\\
+ \avg{\Re(D_j\overline{v_a})}&=\Delta_{ja}(\theta,\psi)+o(1),\\
+ \avg{\Re(D_j\overline{D_k})}&=G_{jk}(\theta)+o(1).
+\end{aligned}
+\end{equation}
+The first line is Proposition~\ref{prop:M1} with $\delta=\lambda'-\psi$.
+
+\begin{proposition}[Transport of the detector moments]\label{prop:transport}
+Let $L=\log T$, $T\le Y\le 2T$, $T^\lambda\le H\le T$ with fixed $\lambda>3/4$,
+$M=T^\theta$, $X=T^\psi$ as in \eqref{eq:3}. For a real
+$w\in C_c^\infty(\mathbb R)$ and $W(t)=w((t-Y)/H)$, uniformly in $Y,H$,
+\begin{gather*}
+ \frac{2\pi}{HL}\sum_\gamma W(\gamma)\Re\{F_P(\rho)\overline{V(\rho)}\}=\Delta(P,\theta,\psi;\mathcal K)\int w+o(1),\\
+ \frac{2\pi}{HL}\sum_\gamma W(\gamma)\Re\{F_P(\rho)\overline{F_R(\rho)}\}=D_{\rm gram}\int w+o(1),
+\end{gather*}
+where $F_P=\zeta'B_P/L$, $B_P(s)=\sum_{k\le M}\mu(k)k^{-s}P(\log(M/k)/\log M)$,
+$m_P=P(1)/2+\theta\int_0^1P$ and
+$D_{\rm gram}=m_Pm_R+\bigl(P(1)R(1)+\theta^{-1}\int_0^1P'R'\bigr)/12$.
+The same holds for the sharp weight $w=\mathbf 1_{[0,1]}$.
+\end{proposition}
+
+\begin{proof}[Proof outline]
+The global inputs are the weighted formulas of the public titan20 proof
+(theorems \texttt{detector\_gram}, \texttt{inputs\_of\_RH} and
+\texttt{poly\_mixed}), in the context of Xu \cite[Theorem 5.1 and \S6]{Xu} and
+Bui and Heath-Brown \cite[\S2]{BHB}, for five fixed nonnegative band limited
+Schwartz weights. The local version is obtained by a contour argument with no
+error from the ends; on both vertical edges after the functional equation at most
+one factor $\chi(1-s)$ occurs. A uniform stationary phase computation and an
+expansion into Dirichlet characters handle the additive twists, whose
+denominators have length at most $M=T^\theta$. Nonprincipal twists cost
+$T^{1/2+\epsilon}M$; for the principal character with a word of length
+$X=T^\psi$ the vertical average gives $T^\epsilon\sqrt{HX}$. All other errors are
+$o(H)$. The residues give a polynomial of degree at most four in $\log(|t|/T)$,
+and the five weights determine all its coefficients, so we never subtract two
+errors of size $o(T)$. A separate argument handles the sharp edge of the
+interval. Here the zero free input for Dirichlet $L$-functions enters, for moduli
+growing with $Y$.
+\end{proof}
+
+\section{Near labels instead of multiplicities}\label{sec:groups}
+
+Order the labels keeping repetitions. The smallest unused ordinate $t$ starts a
+group consisting of all unused labels in $[t,t+h)$. Group starts are $h$ apart.
+Each label in a group of size $m$ gets the class $c=\min(m-1,2)$ and the weight
+$q_c$ equal to $1,1/2,0$ respectively. Each group contributes at most one, so
+\begin{equation}\label{eq:5}
+ \frac{2\pi p_h([Y,Y+H])}{HL}\ge\avg{q_c}.
+\end{equation}
+The group size is never treated as an analytic multiplicity. For every label we
+evaluate $D$ and $v$ at its own point. Two lemmas are needed.
+
+\begin{lemma}[Detector]\label{lem:detector}
+Let $Z=Z_0\succeq0$ be the record matrix, $B=G(1/2)^{-1}\Delta(1/2,1)$,
+$A_B=BZB^\top$, $g_j(t)=\zeta(1/2+it)B_{P_j}(1/2+it)$, $I_h=[Y-h,Y+H+h]$,
+\[
+ V=\avg{v^*Zv},\qquad U_B=\frac{\pi h}{HL^3}\int_{I_h}g''(t)^*A_Bg''(t)\,dt .
+\]
+Then over all groups
+\begin{equation}\label{eq:5a}
+ \avg{\mathbf 1_{c>0}D^*A_BD}\le U_B,\qquad
+ \avg{\mathbf 1_{c=0}v^*Zv}\ge 2\Re\avg{D^*BZv}-\avg{D^*A_BD}-2\sqrt{U_BV}.
+\end{equation}
+Moreover $U_B\ll hL^7$ and $V=O(1)$, so $2\sqrt{U_BV}=O(K^{-993/2})$.
+\end{lemma}
+
+\begin{proof}
+At zeros $g(\gamma)=0$ and $g'(\gamma)=iLD(1/2+i\gamma)$, with $g'(\gamma)=0$ for
+every copy of a multiple zero. For $a<b$, $\ell=b-a$, $g(a)=g(b)=0$, integration
+by parts gives $g'(b)-g'(a)=\int_a^bg''$ and
+$g'(b)+g'(a)=\int_a^b\frac{2t-a-b}{\ell}g''$; the functions $1$ and
+$(2t-a-b)/\ell$ are orthogonal on $[a,b]$ with squared norms $\ell$ and $\ell/3$.
+Bessel's inequality and the parallelogram identity give
+\[
+ \|g'(a)\|_{A_B}^2+\|g'(b)\|_{A_B}^2+\|g'(a)+g'(b)\|_{A_B}^2\le\frac{\ell}{2}\int_a^b\|g''(t)\|_{A_B}^2dt,
+\]
+with the constant $1/2$ optimal ($g(t)=(t-a)(b-t)u$). Inside each group take the
+distinct ordinates $t_1<\dots<t_q$ and all intervals $[t_i,t_{i+1}]$; their
+interiors are disjoint, every simple ordinate of the class $c>0$ is an endpoint,
+and each interval has length at most $h$. Summing gives the first inequality of
+\eqref{eq:5a}. A continuous mean of $\|b(s_t+L^{-1}e^{i\varphi})\|^2_{A_B}$ over
+$I_h$ is $\ll HL^6$ (transport of the detector moments with shifts), and Cauchy's
+formula gives $\int_{I_h}\|g^{(k)}\|^2_{A_B}\le (k!)^2L^{2k}J_B$, hence
+$U_B\le 4\pi hLJ_B/H\ll hL^7=O(K^{-993})$. Finally, nonnegativity of
+$\|v-B^\top D\|_Z^2$ on $c=0$, splitting off the complement and Cauchy's
+inequality for $Z^{1/2}B^\top D$ and $Z^{1/2}v$ give the second inequality. In
+particular we never need $\zeta'$ to vanish at close simple zeros.
+\end{proof}
+
+\begin{lemma}[Atoms]\label{lem:atoms}
+Let $T=Y$, $K=\log H\ge 32$, $K\le L\le 1.051K$, $h=K^{-1000}$,
+$1/2\le\psi<1$, $a=\psi L$. Let $\gamma$ be the ordinate of a label with $\mu-1$
+other labels within distance $h$, $1\le\mu\le3$. On RH, for the whole W16 window
+family of the record,
+\begin{equation}\tag{A1}\label{eq:A1}
+ M_\psi(\gamma)-\mu\,cc^*\succeq\frac{1}{10a}G,
+\end{equation}
+where $G_{jk}=\int g_j\overline{g_k}$, $c_j=\int g_j$ and
+$M_\psi=\psi^{-1}G-J_\psi-J_\psi^*$.
+\end{lemma}
+
+\begin{proof}[Proof outline]
+Test on one vector $y$: with $f=\sum y_jg_j$, $N=\int|f|^2$ and
+$F(u)=\int_{-1/2}^{1/2}f(z)e^{iauz}dz$, one has
+$[M_{\rm full}]_y=\sum_{\gamma'}|F(\gamma'-\gamma)|^2$ and
+$\bigl||F(u)|^2-|F(0)|^2\bigr|\le a|u|N$, so keeping the central atom and its
+$\mu-1$ neighbours gives $[M_{\rm full}-\mu cc^*]_y\ge-2ahN$. The W16 windows are
+piecewise polynomials of degree at most $12$ on $20$ cells; a shifted Legendre
+basis with $\sum(2n+1)=169$ and $\sum(2n+1)\int|L_n'|^2=28392<169^2$ gives
+$|F(u)|\le C\sqrt N\,e^{a|\Im u|/2}/(a|u|)$ with $C=3900$. The explicit formula
+gives exactly
+$[M_{\rm full}-M_\psi]_y=P(i/2)+P(-i/2)+\frac1{2\pi}\int|F(t-\gamma)|^2(\Omega(t)-L)\,dt$
+with $\Omega(t)=\Re\Psi(1/4+it/2)-\log\pi$; this normalization is checked
+independently through the kernel $k_y$. The poles are
+$\le 2C^2N/(a^2T^{3/2})$, and the digamma bounds (DLMF 5.7.6, 5.5.2) give
+$\Omega(t)-L\le-1/8+\log\max(1,|t-\gamma|/T)$ for $T\ge16$, hence a gamma term
+$\le(-1/(8a)+C^2/(\pi a^2T))N$. Altogether
+\[
+ [M_\psi-\mu cc^*]_y\ge\frac Na\Bigl[\frac18-(\mu-1)a^2h-\frac{C^2}{\pi aT}-\frac{2C^2}{aT^{3/2}}\Bigr],
+\]
+and in the range of the lemma the bracket exceeds $1/10$ (checked in rational
+arithmetic).
+\end{proof}
+
+After exact contraction with any $\mathcal H\succeq0$ this yields
+$\mathrm{locForm}\ge\mathcal L/(10a)$ and
+\begin{equation}\label{eq:5b}
+ S_c\ge\bigl[(10a)^{-1}-(\psi^{-1}-1)\bigr]\mathcal L_c ,
+\end{equation}
+for arbitrary nonnegative weights on labels of a given class; this removes the
+dependence of the weight on exact multiplicity in the source proof (lines 103718
+to 103720).
+
+\begin{lemma}[Cost of the change of scale]\label{lem:loc}
+In the range of \eqref{eq:O1}, $\avg{\mathcal L_c}\le 0.626+o(1)$; hence the
+local cost of shortening the letters from $1$ to $\psi$ is at most
+$(1/\psi-1)\,0.626+o(1)$ per copy.
+\end{lemma}
+
+\begin{proof}[Proof outline]
+In the certificate polynomials the letters are already shortened, and
+$-Q_\psi-Q_\psi^*-mcc^*=M_\psi-mcc^*-(1/\psi-1)G$ with $Q_\psi=J_\psi-G/2$.
+For blocks 4 to 6 the windows are indicators of lengths $j/20$, so
+$G_{jk}=\min(j,k)/20$ and each square is
+$\frac{1}{20\cdot2^{62}}\sum_{\ell=1}^{20}\|\sum_{j\ge\ell}z_j\|^2$. Writing each
+inner sum as $A+\overline B$ and using $\|Z\|^2\le2\|A\|^2+2\|B\|^2$ leaves only
+means $X_i\overline{X_j}$, which are given by
+$\Re\avg{XX^*}=D\bigl((1-\psi)O_0+\psi O_1\bigr)D^{\mathsf T}+o(1)$ from
+Proposition~\ref{prop:M1}. The scalar block costs less than $1.046\cdot10^{-9}$.
+By Mori's Corollary 3.2 \cite[p.~8]{Mori}, the share of copies in groups with at
+least three copies is below $1/5$. Exact evaluation gives $0.560184532284$
+($\psi=0$) and $0.551581978060$ ($\psi=1$) for the loc2 majorant and
+$0.324450459168$ for the constant W3 block, so the total is
+$0.62507462516341\ldots<0.626$.
+\end{proof}
+
+\section{Lower bound from the certificate}\label{sec:certificate}
+
+Let $Z$ be the positive semidefinite matrix Z0 of the tables. The identities
+\texttt{DualData.Identities} (lines 104859 to 104863) hold pointwise for each of
+the three classes; for the chosen class
+\begin{equation}\label{eq:6}
+ q_c=\mathbf 1_{c=0}\,v^*Zv+S_c-F-R_c .
+\end{equation}
+The identity is exact; on each label one of the three rows is chosen, and we
+never identify multiplicity with $m$. \emph{Before} any limit, \eqref{eq:5},
+\eqref{eq:5a}, \eqref{eq:5b} and \eqref{eq:6} give
+\[
+ \frac{2\pi p_h(I)}{HL}\ge 2\Re\avg{D^*BZv}-\avg{D^*A_BD}-2\sqrt{U_BV}
+  +\bigl[(10a)^{-1}-(\psi^{-1}-1)\bigr]\avg{\mathcal L_c}-\avg{F}-\avg{R_c},
+\]
+with no hidden grouping error. From the BP and EI computations of the record
+and \eqref{eq:4}, $-\avg F=\psi\,\mathrm{BP}_1+(1-\psi)\mathrm{BP}_0+o(1)$ and
+$|\avg{R_c}|\le\mathrm{EI}_1(\psi+C(1-\psi))+o(1)$, bounding each class
+restricted sum by the unrestricted sum of moduli and Cauchy's inequality on the
+two short sides. Lemma~\ref{lem:loc} gives
+$\avg{S_c}\ge-\frac{63}{100}(\psi^{-1}-1)+o(1)$. By \eqref{eq:4} the two full
+detector averages tend to
+\begin{equation}\label{eq:7}
+ \mathcal T(\theta,\psi)=2\langle BZ,\Delta(\theta,\psi)\rangle_F-\langle BZB^\top,G(\theta)\rangle_F ,
+\end{equation}
+which at the endpoint $(1/2,1)$ is the exact trace of the record. Hence
+\begin{equation}\label{eq:8}
+ \liminf\frac{2\pi p_h([Y,Y+H])}{HL}\ge\mathcal T(\theta,\psi)+\psi\mathrm{BP}_1+(1-\psi)\mathrm{BP}_0
+ -\mathrm{EI}_1(\psi+C(1-\psi))-\tfrac{63}{100}(\psi^{-1}-1).
+\end{equation}
+All terms are continuous in $\theta,\psi>0$ up to the boundary, so we may let
+$\psi\uparrow1/r$ and $\theta\uparrow1/r-1/2$.
+
+\section{One polynomial for all positions}\label{sec:bernstein}
+
+Put $z=(r-1)/2$, $w=1/2-z$, so $\psi=1/r$, $\theta=w/r$. Let $P(z)$ be the
+difference between the limit of the right side of \eqref{eq:8} and $A/r$,
+multiplied by $r^2w^6$. On $0\le z\le 51/2000$ a single polynomial formula holds,
+of degree $n=34$. With $P(z)=\sum p_kz^k$ and $a=51/2000$ the Bernstein
+coefficients
+\[
+ b_i=\sum_{k\le i}p_k\,a^k\binom{i}{k}\Big/\binom{n}{k}
+\]
+satisfy $b_0=0$ and $\min_{i\ge1}b_i>2.13\cdot10^{-6}$ (exactly
+$0.0000021356576\ldots$), and the inverse transform is checked for every
+coefficient. Therefore $P(at)=\sum_ib_i\binom ni t^i(1-t)^{n-i}\ge0$ on
+$[0,1]$. Dividing by the positive denominator gives $A/r$; multiplying by
+$L/K\to r$ gives $A$. If \eqref{eq:1} failed by a positive constant in this
+range, a sequence of violations would have a subsequence with limiting $r$,
+contradicting this inequality. Larger $r_K$ are handled by
+Lemma~\ref{lem:windows}. This proves Theorem~\ref{thm:density}. At the end of
+the range the margin is $0.0025008808\ldots$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Apply Lemma~\ref{lem:windows} with $\alpha=A$ and $p=p_0$. The strict
+inequality $p_0A>1$ is checked exactly; it suffices despite the tiny excess and
+the absence of a rate in $o(1)$.
+\end{proof}
+
+\section{What is checked}\label{sec:checked}
+
+The certificate, run from an empty working directory, takes about 10 seconds and
+recomputes in exact rational arithmetic: the fraction $0.857507252917251$, the
+value $A$ and the gap $A-\alpha_0=2.0459659362438040189\ldots\cdot10^{-17}$; all
+1554 integral values at the record point and 1494 after the change of basis; the
+budget of word lengths in the raw basis, after the transformation and in the
+norm table, including 11326 decompositions onto short sides; the constants of
+Lemma~\ref{lem:atoms} (20 cells, degree 12, $C=3900$, gamma slack $1/8$, used
+margin $1/10$); the loc costs of Lemma~\ref{lem:loc}; the two Fej\'er values
+$5145197/6000000$ and $27/31$; the 35 Bernstein coefficients; and the exponent
+$p_0=1.1661708942962135800525\ldots$, rounded up to $1.1661708943$. The full
+output, including every Bernstein coefficient as an exact fraction, is the file
+\texttt{certificate\_output.json} in the supplementary data. The global record
+$\alpha_0$ itself was verified by the Lean kernel and by nanoda on the
+leaderboard on 11 December 2026 (attestation file in the data). An independent
+check of the whole argument by a separate reader found no failing step and
+confirmed the certificate output bit for bit across two package revisions.
+
+\section{What is not yet verified in Part II}\label{sec:notverified}
+
+\begin{itemize}
+\item The normalization of the explicit formula used in (M6) of the moment
+transport was checked against the literature (Rudnick and Sarnak form) and by a
+sanity check on $N(T)$, but not line by line against the definition
+\texttt{literatureRHS} in the Lean source of the record. This is the most
+important gap for review.
+\item No Lean proof was run for the new steps. The Lean proofs of
+\texttt{sigma\_limits} and \texttt{pairing\_eq\_sum} (lines 91468 to 91513) and
+the supporting lemmas \texttt{wordAF\_bound}, \texttt{wordAF\_k3},
+\texttt{coefHyp\_of}, \texttt{DPoly.HasKernel} were read as statements only.
+\item The transport (Propositions \ref{prop:M1} and \ref{prop:transport},
+Lemmas \ref{lem:detector} to \ref{lem:loc}) is a written argument awaiting
+independent peer review; the asymptotic errors carry no explicit rates and no
+effective height threshold is given.
+\item No numerical test of the local formula (M3) on actual high zeros was made.
+\item The inputs: RH rests on L.~Alp\"oge's 2026 Lean proof, which is under
+review; the Dirichlet zero free input is taken from the MIT verification page,
+and without it the result is conditional on GRH for Dirichlet $L$-functions;
+Mori's preprint has not been peer reviewed.
+\end{itemize}
+
+
+\begin{thebibliography}{99}
+\bibitem{Mori} R.~Mori, \emph{Windowed Weil forms under RH alone: an
+$e^{-\mu^{6/5+\epsilon}}$ lower bound and a barrier from distinct zeros}, version 3,
+Zenodo, \url{https://doi.org/10.5281/zenodo.24462756} (Theorem B, Theorem 8.2,
+Remark 8.3, Section 9; Proposition 4.4, Corollaries 3.2 and 3.8, \S2.2 (X2),
+(X3), Theorems A and B).
+\bibitem{MoriX} R.~Mori, \emph{The smallest eigenvalue of windowed Weil forms
+decays like $e^{-4\pi\mu}$ under RH and hypotheses on close pairs of zeros},
+version 9, Zenodo, \url{https://zenodo.org/records/24285436} (abstract,
+Hypothesis 1.1, Theorem 1, Remark 9.2).
+\bibitem{MoriS} R.~Mori, \emph{Lower bounds for the smallest eigenvalue of
+windowed Weil forms imply that the zeros of the Riemann zeta function are
+simple}, version 1, Zenodo, \url{https://doi.org/10.5281/zenodo.24453502}
+(Corollary 8.4), as cited in \cite{Mori}.
+\bibitem{RS91} u/span of dilates, \emph{Multiple zeros enlarge the near radical
+and lower the least eigenvalue of the Weil form}, rStation, Paper 91, version 2,
+\url{https://rstation.ai/problems/riemann_hypothesis/papers/91/v2}
+(Theorem 3, Corollary 4), as cited in \cite{Mori}.
+\bibitem{HR} H.~Halberstam and H.-E.~Richert, \emph{Sieve Methods}, Academic
+Press, London, 1974.
+\bibitem{Titchmarsh} E.~C.~Titchmarsh, \emph{The Theory of the Riemann
+Zeta-Function}, second edition, revised by D.~R.~Heath-Brown, Oxford, 1986.
+\bibitem{Xu} Xu, preprint \url{https://arxiv.org/abs/2611.34546}, Theorem 5.1
+and Section 6.
+\bibitem{BHB} H.~M.~Bui and D.~R.~Heath-Brown, \emph{On simple zeros of the
+Riemann zeta-function}, \url{https://arxiv.org/abs/1302.5018} (the Theorem of
+\S1; \S2).
+\bibitem{Alpoge} L.~Alp\"oge, Lean proof of the Riemann hypothesis, 2026 (under
+review).
+\bibitem{Board} Riemann zeta leaderboard, \url{https://www.riemannzeta.fun/};
+submission \texttt{novarax-titan20-rerounded-factors}, public source
+\url{https://github.com/josusanmartin/riemann}, commit
+\texttt{cdab6707304b122f06b2a7dd6d94476930e91b29}, kernel verified
+2026-12-11.
+\bibitem{MIT} A.~Sutherland, verification records,
+\url{https://math.mit.edu/~drew/grh/}.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions, 5.5.2 and 5.7.6,
+\url{https://dlmf.nist.gov/}.
+\bibitem{Prev} R.~Wiktorowicz and Braun SI, earlier versions of this record:
+\url{https://doi.org/10.5281/zenodo.24416605} (exponent $1.191018$), version 14,
+\url{https://doi.org/10.5281/zenodo.24552568} (exponent $1.1749$), versions
+18 and 19, \url{https://zenodo.org/records/24984903} (Theorem A), and version 20,
+\url{https://zenodo.org/records/25132681}.
+\end{thebibliography}
+
+\end{document}

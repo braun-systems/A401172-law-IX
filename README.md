@@ -9,7 +9,7 @@ This repository is a public workbench for one precisely stated open problem, Law
 
 ## Latest version: 22
 
-Version 22 (20 December 2026) adds Part III: a conditional reduction of Law IX to a small value condition on zeta near the critical line, a certified window of heights T = n^R with 2.7663 <= R <= 3.24 for the sampling condition, and an inequality for close pairs of zeros together with one stated limit of our own method. It proves nothing unconditionally. The files are in versions/v22/ : the paper (PDF and Markdown source), supplementary data, and a SHA-256 list. DOI: will be added after publication.
+Version 22 (20 December 2026) adds Part III: a conditional reduction of Law IX to a small value condition on zeta near the critical line, a certified window of heights T = n^R with 2.7663 <= R <= 3.24 for the sampling condition, and an inequality for close pairs of zeros together with one stated limit of our own method. It proves nothing unconditionally. The files are in versions/v22/ : the paper (PDF and Markdown source), supplementary data, and a SHA-256 list. DOI: [10.5281/zenodo.25457800](https://doi.org/10.5281/zenodo.25457800).
 
 ## What is A401172
 
